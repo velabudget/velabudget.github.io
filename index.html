@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Vela Budget — Privacy-First Zero-Based Budgeting</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap');
+  body{font-family:'DM Sans',system-ui,sans-serif;background:#070812;color:#C4B4DC;line-height:1.7}
+  a{color:#F09028;text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ── Nav ── */
+  nav{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid #241F44;position:sticky;top:0;background:#070812;z-index:10}
+    .logo{display:flex;align-items:center;gap:10px}
+  .nav-links{display:flex;gap:24px;font-size:14px}
+
+  /* ── Hero ── */
+  .hero{text-align:center;padding:72px 24px 56px;max-width:640px;margin:0 auto;position:relative}
+  .hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,6vw,52px);font-weight:700;color:#F0E8D8;line-height:1.2;margin-bottom:16px}
+  .hero p{font-size:18px;color:#C4B4DC;margin-bottom:32px;line-height:1.8}
+  .cta-btn{display:inline-block;padding:16px 36px;border-radius:14px;background:linear-gradient(135deg,#F09028,#FF7020);color:#F0E8D8;font-size:17px;font-weight:600;letter-spacing:.3px}
+  .cta-sub{margin-top:12px;font-size:13px;color:#9C8EC0}
+
+  /* ── Sections ── */
+  section{max-width:800px;margin:0 auto;padding:56px 24px}
+  h2{font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:700;color:#F0E8D8;margin-bottom:20px}
+  h3{font-size:16px;font-weight:600;color:#F0E8D8;margin-bottom:8px;margin-top:24px}
+  p{margin-bottom:14px;font-size:15px}
+
+  /* ── Feature grid ── */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:8px}
+  .feature{background:#0C0B1E;border:1px solid #241F44;border-radius:16px;padding:20px}
+  .feature .icon{font-size:28px;margin-bottom:10px}
+  .feature h3{margin-top:0;font-size:15px}
+  .feature p{font-size:13px;color:#9C8EC0;margin:0}
+
+  /* ── Pricing ── */
+  .pricing-box{background:#0C0B1E;border:1.5px solid #F09028;border-radius:20px;padding:32px;text-align:center;max-width:400px;margin:0 auto;box-shadow:0 0 40px rgba(240,144,40,0.15)}
+  .price{font-family:'Courier New',monospace;font-size:48px;color:#F09028;font-weight:700}
+  .price-label{font-size:14px;color:#9C8EC0;margin-bottom:20px}
+  .price-features{text-align:left;list-style:none;margin-bottom:24px}
+  .price-features li{padding:7px 0;border-bottom:1px solid #241F44;font-size:14px;display:flex;gap:8px}
+  .price-features li::before{content:"✓";color:#40B878;flex-shrink:0}
+
+  /* ── Policy sections ── */
+  .policy-box{background:#0C0B1E;border:1px solid #241F44;border-radius:16px;padding:24px;margin-bottom:20px}
+  .policy-box h3{margin-top:0;color:#F09028;font-size:15px;text-transform:uppercase;letter-spacing:1px}
+
+  /* ── Contact ── */
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+  .contact-item{background:#0C0B1E;border:1px solid #241F44;border-radius:12px;padding:16px;font-size:14px}
+  .contact-item .label{font-size:11px;color:#9C8EC0;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+
+  /* ── Footer ── */
+  footer{border-top:1px solid #241F44;padding:32px 24px;text-align:center;font-size:13px;color:#9C8EC0}
+  footer a{color:#9C8EC0;margin:0 12px}
+  .divider{border:none;border-top:1px solid #241F44;margin:0}
+</style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav>
+  <div class="logo">
+    <div>
+      <div style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;color:#9C8EC0;letter-spacing:3.5px;text-transform:uppercase;line-height:1;margin-bottom:2px">Budget</div>
+      <div style="font-family:'Playfair Display',Georgia,serif;font-size:24px;font-weight:700;color:#F0E8D8;line-height:1">Vela</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#policies">Policies</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<div class="hero">
+  <div style="width:96px;height:96px;margin:0 auto 24px;filter:drop-shadow(0 0 20px rgba(240,144,40,0.4))"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="114" fill="#070812"/>
+  <defs>
+    <radialGradient id="flame" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFD060"/>
+      <stop offset="50%" stop-color="#F09028"/>
+      <stop offset="100%" stop-color="#FF7020"/>
+    </radialGradient>
+    <linearGradient id="water" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#20A8CC"/>
+      <stop offset="100%" stop-color="#20C8A0"/>
+    </linearGradient>
+  </defs>
+  <!-- Water ring -->
+  <circle cx="256" cy="256" r="160" fill="none" stroke="url(#water)" stroke-width="12" opacity="0.4"/>
+  <!-- Water fill -->
+  <clipPath id="ring"><circle cx="256" cy="256" r="154"/></clipPath>
+  <rect x="102" y="310" width="308" height="108" fill="url(#water)" opacity="0.25" clip-path="url(#ring)" rx="0"/>
+  <!-- Flame symbol -->
+  <text x="256" y="290" font-family="Georgia,serif" font-size="140" font-weight="700" text-anchor="middle" fill="url(#flame)">✦</text>
+</svg></div>
+  <h1>Give every dollar a job</h1>
+  <p>Vela is a privacy-first zero-based budgeting app. Track spending, assign every dollar, and reach zero — all without sharing your data with anyone.</p>
+  <a class="cta-btn" href="https://vela-app.velabudget-dev.workers.dev">Open Vela — Free</a>
+  <div class="cta-sub">No account required · Works on iOS, Android, and web</div>
+</div>
+
+<hr class="divider"/>
+
+<!-- ── About the product ── -->
+<section id="features">
+  <h2>What is Vela?</h2>
+  <p>Vela is a personal finance application that helps individuals and families manage their monthly budget using zero-based budgeting — the method where every dollar of income is assigned a purpose until the balance reaches zero.</p>
+  <p>Vela is available as a web application and can be installed on iOS and Android devices as a Progressive Web App. All financial data is stored locally on the user's device. No bank connection is required.</p>
+
+  <div class="features" style="margin-top:28px">
+    <div class="feature">
+      <div class="icon">💧</div>
+      <h3>Zero-Based Budgeting</h3>
+      <p>Assign every dollar of income to a category. Visual water rings fill as you spend.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🔒</div>
+      <h3>Privacy First</h3>
+      <p>All data stays on your device. No bank connection. No data sold. Ever.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🔄</div>
+      <h3>Recurring Transactions</h3>
+      <p>Set up recurring expenses like rent and subscriptions to log automatically.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">☁</div>
+      <h3>Encrypted Backup</h3>
+      <p>Backup your data with AES-256 encryption. Only your passphrase can open it.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🤖</div>
+      <h3>AI Budget Coach</h3>
+      <p>Pro users get real AI coaching on their spending — answers questions about their actual budget data.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">📊</div>
+      <h3>Reports & History</h3>
+      <p>Track spending trends, net worth, and category breakdowns over time.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ── Pricing ── -->
+<section id="pricing">
+  <h2>Simple, honest pricing</h2>
+  <p>Vela is free to use. One optional upgrade unlocks AI coaching and multi-device sync.</p>
+
+  <div class="pricing-box" style="margin-top:32px">
+    <div class="price">$59</div>
+    <div class="price-label">One-time · yours forever · no subscription</div>
+    <ul class="price-features">
+      <li>Everything in the free plan</li>
+      <li>Real AI budget coaching (300 sessions/month)</li>
+      <li>Multi-device encrypted cloud sync</li>
+      <li>12-month spending history reports</li>
+      <li>All future updates included</li>
+    </ul>
+    <a class="cta-btn" style="display:block;border-radius:12px;padding:14px" href="https://vela-app.velabudget-dev.workers.dev">Get started free →</a>
+  </div>
+
+  <div style="margin-top:32px;background:#0C0B1E;border:1px solid #241F44;border-radius:16px;padding:24px">
+    <h3 style="margin-top:0">Free plan includes</h3>
+    <ul style="list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+      <li style="font-size:14px">✓ Full zero-based budgeting</li>
+      <li style="font-size:14px">✓ Unlimited transactions</li>
+      <li style="font-size:14px">✓ Recurring & split transactions</li>
+      <li style="font-size:14px">✓ Encrypted local backup</li>
+      <li style="font-size:14px">✓ 5 smart budget insights/month</li>
+      <li style="font-size:14px">✓ CSV import & export</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ── Policies ── -->
+<section id="policies">
+  <h2>Policies</h2>
+
+  <div class="policy-box">
+    <h3>Refund Policy</h3>
+    <p>We offer a full refund within <strong style="color:#F0E8D8">14 days</strong> of purchase if you are not satisfied with Vela Pro for any reason. To request a refund, contact us at <a href="mailto:velabudget.dev@gmail.com">velabudget.dev@gmail.com</a> with your purchase details. Refunds are processed within 5-10 business days back to the original payment method.</p>
+    <p>After 14 days, refunds are considered on a case-by-case basis. Fraudulent chargebacks will result in immediate revocation of Pro access.</p>
+  </div>
+
+  <div class="policy-box">
+    <h3>Cancellation Policy</h3>
+    <p>Vela Pro is a <strong style="color:#F0E8D8">one-time purchase with no recurring subscription</strong>. There is nothing to cancel. Once purchased, Pro access is yours permanently with no further charges.</p>
+    <p>If you would like a refund within 14 days of purchase, see the Refund Policy above.</p>
+  </div>
+
+  <div class="policy-box">
+    <h3>Privacy Policy</h3>
+    <p>Vela stores all financial data locally on your device. We do not collect, store, or sell your personal financial information. When you use optional cloud backup (Pro feature), your data is encrypted with AES-256 before leaving your device — we store only the encrypted blob and cannot read its contents.</p>
+    <p>The AI coaching feature (Pro) sends anonymized budget summaries to a third-party AI provider. No account information or personal identifiers are included in these summaries.</p>
+    <p><a href="privacy.html">Read the full Privacy Policy →</a></p>
+  </div>
+
+  <div class="policy-box">
+    <h3>Terms of Service</h3>
+    <p>By using Vela, you agree to use the application for personal financial management purposes only. You are responsible for the accuracy of the financial data you enter. Vela does not provide financial advice — the AI coaching feature provides general guidance based on your budget data and is not a substitute for professional financial advice.</p>
+    <p>We reserve the right to revoke Pro access in cases of fraudulent purchase or chargeback.</p>
+  </div>
+
+  <div class="policy-box">
+    <h3>Dispute Resolution</h3>
+    <p>If you have a dispute regarding a charge, please contact us first at <a href="mailto:velabudget.dev@gmail.com">velabudget.dev@gmail.com</a> before initiating a chargeback. We resolve all billing disputes quickly and fairly. Initiating a chargeback without contacting us first may result in revocation of Pro access while the dispute is investigated.</p>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ── Contact ── -->
+<section id="contact">
+  <h2>Contact & Support</h2>
+  <p>We respond to all enquiries within 1 business day.</p>
+
+  <div class="contact-grid">
+    <div class="contact-item">
+      <div class="label">Email Support</div>
+      <a href="mailto:velabudget.dev@gmail.com">velabudget.dev@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <div class="label">Billing Issues</div>
+      <a href="mailto:velabudget.dev@gmail.com">velabudget.dev@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <div class="label">Business Name</div>
+      <span style="color:#F0E8D8">Vela Budget</span>
+    </div>
+    <div class="contact-item">
+      <div class="label">App URL</div>
+      <a href="https://vela-app.velabudget-dev.workers.dev">vela-app.velabudget-dev.workers.dev</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <p style="margin-bottom:12px">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#policies">Policies</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="#contact">Contact</a>
+  </p>
+  <p>© 2026 Vela Budget · <a href="mailto:velabudget.dev@gmail.com">velabudget.dev@gmail.com</a></p>
+</footer>
+
+</body>
+</html>
